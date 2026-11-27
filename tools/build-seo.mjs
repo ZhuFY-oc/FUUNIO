@@ -85,11 +85,16 @@ for (const g of games) {
   const name = g.name || ('游戏 ' + g.id);
   const cat = CAT[g.category] || '';
   const tags = (g.tags || []).filter(Boolean);
-  const desc = descMap[name] ||
-    `《${name}》是一款${tags.join('、') || cat}类网页游戏，无需下载安装，打开浏览器即可直接游玩。`;
+  const tagText = tags.join('、') || cat;
+  const baseDesc = descMap[name] ||
+    `《${name}》是一款${tagText}类网页游戏，无需下载安装，打开浏览器即可直接游玩。`;
+  // 补足长度：Bing 站长工具提示描述过短会降低点击率
+  const tail = ` 在 FUUNIO 可免费在线玩《${name}》，这是一款${cat}类网页小游戏${tagText ? '，常见标签为' + tagText : ''}。免登录、免注册、免下载，无需安装任何插件，电脑和手机浏览器打开网页即可直接开局，即点即玩。`;
+  const desc = baseDesc.length >= 140 ? baseDesc : (baseDesc + tail);
   const url = `${SITE}/games/${g.id}/`;
   const cover = `${SITE}/${String(g.cover || '').replace(/^\//, '')}`;
-  const title = `${name} - 在线玩，免登录 | FUUNIO`;
+  // 标题补足长度并带入分类关键词
+  const title = `${name}（${cat}小游戏）- 在线玩免登录，无需下载 | FUUNIO`;
   const jsonld = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'VideoGame',
@@ -105,7 +110,7 @@ for (const g of games) {
 
   const rel = games.filter(x => x.category === g.category && x.id !== g.id).slice(0, 6);
 
-  const html = head(title, desc.slice(0, 150), url, cover, jsonld) +
+  const html = head(title, desc.slice(0, 155), url, cover, jsonld) +
     `<h1>${esc(name)}</h1>
 <div class="meta">${esc(cat)}游戏 · 免登录 · 即点即玩</div>
 <img class="cover" src="/${String(g.cover || '').replace(/^\//, '')}" alt="${esc(name)} 封面" loading="lazy">
@@ -161,8 +166,9 @@ for (const key of catKeys) {
   if (!list.length) continue;
   const name = CAT[key] || key;
   const url = SITE + '/category/' + key + '/';
-  const title = name + '小游戏在线玩（' + list.length + ' 款，免登录）| FUUNIO';
-  const desc = name + '类网页游戏合集，共 ' + list.length + ' 款，打开浏览器即玩，免登录、免下载。' + CAT_INTRO[key];
+  const title = name + '小游戏合集（' + list.length + ' 款）- 在线玩免登录，无需下载 | FUUNIO';
+  const desc = name + '类网页小游戏合集，收录 ' + list.length + ' 款免登录小游戏。' + CAT_INTRO[key] +
+    ' 支持电脑与手机浏览器，打开网页即点即玩，无需下载安装、无需注册，适合碎片时间快速开局。';
   const jsonld = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
