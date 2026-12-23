@@ -1747,7 +1747,7 @@ async function route(){
    const [to,message]=raw.startsWith('[')?JSON.parse(raw):decode(raw)
    card=validate([to,message,'']);auto=true
   }else if(enclosed)card=validate(decode(enclosed))
-  else restore()
+  /* 直接打开 /christmas/ 时不再自动回填上一次的本地草稿 */
  }catch{if(sequence!==routeId)return;failed=true}
  loading=false;home()
  if(auto)launch()
