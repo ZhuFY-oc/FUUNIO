@@ -1222,7 +1222,7 @@ NWirOZBOnCVJ3MwaaTsxN/TaaajFtqN9bRiLnU7PYew/B8OUBQoEgm0m5zJJ6kkknzMj4pFq+LLh9Q7U
 <div id="plaque"><span id="verdict"></span></div>
 </div>
 <p id="picked"></p>
-<div class="solution"><small>我的答案</small><strong id="correctText"></strong></div>
+<div class="solution"><small>对方的答案</small><strong id="correctText"></strong></div>
 <p id="personal"></p>
 <p id="total" hidden></p>
 <button class="primary" id="advance"></button>
@@ -2573,7 +2573,7 @@ function drawResult(){
  $('reaction').classList.toggle('win',win)
  $('reveal').classList.toggle('win',win)
  $('reveal').classList.toggle('miss',!win)
- $('verdict').textContent=win?'猜对了':'还不够了解哦'
+ $('verdict').textContent=win?'猜对啦！':'还不够了解哦'
  $('picked').hidden=win
  $('picked').textContent='你猜的是「'+q.options[choice]+'」'
  $('correctText').textContent=q.options[answer]
