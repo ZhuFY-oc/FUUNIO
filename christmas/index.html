@@ -438,6 +438,12 @@ h1{color:#f2deb6;filter:none;width:min(72%,54vh,560px)}
 #answers button.wrong{border-color:#b3362f;background:#b3362f;color:#fff;opacity:1}
 #answers button.wrong b{background:#fff;color:#b3362f}
 #answers button.correct:hover,#answers button.wrong:hover,#answers button.correct:focus-visible,#answers button.wrong:focus-visible{border-color:transparent;background:inherit}
+
+/* 猜对：和「还不够了解哦」同款的圆角气泡，绿色 */
+#reaction.win #plaque{background:#fff8e4;color:#1c6b45;border:2px solid #1c6b45;outline:none;text-shadow:none;box-shadow:0 3px 6px #5e24142b;font-size:19px;border-radius:22px;padding:8px 19px;transform:translateX(-50%) rotate(-2deg)}
+#reaction.win #plaque:before{display:none}
+#reaction.win #plaque:after{content:"";padding:0;position:absolute;bottom:100%;right:24%;height:10px;width:13px;background:#fff8e4;clip-path:polygon(20% 100%,70% 0,100% 100%)}
+#reaction.win:before{display:none}
 </style>
 </head>
 <body>
@@ -2564,9 +2570,10 @@ function drawResult(){
  const {answer,choice,note}=results[round]
  const q=card[5][round],win=answer===choice,last=round===card[5].length-1
  $('reaction').classList.toggle('miss',!win)
+ $('reaction').classList.toggle('win',win)
  $('reveal').classList.toggle('win',win)
  $('reveal').classList.toggle('miss',!win)
- $('verdict').textContent=win?'默契认证':'还不够了解哦'
+ $('verdict').textContent=win?'猜对了':'还不够了解哦'
  $('picked').hidden=win
  $('picked').textContent='你猜的是「'+q.options[choice]+'」'
  $('correctText').textContent=q.options[answer]
