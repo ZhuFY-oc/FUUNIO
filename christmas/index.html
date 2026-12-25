@@ -1697,6 +1697,16 @@ function restore(){
  ;[$('to').value,$('msg').value,$('from').value,phrases]=d
  restoreGift(d[5]);count()
 }
+
+function resetDraft(){
+ try{
+  localStorage.removeItem(key)
+  localStorage.removeItem(key+':wishes')
+  localStorage.removeItem(key+':gift')
+ }catch{}
+ ;[$('to').value,$('msg').value,$('from').value,phrases]=['','','',defaults.slice()]
+ giftDraft=null;restoreGift(null);count()
+}
 function setView(view){
  for(const id of ['edit','ready','read','lost'])$(id).hidden=id!==view
  $('title').textContent={edit:'写封圣诞信',ready:'圣诞信已封好',read:'圣诞来信',lost:'未能拆信'}[view]
@@ -1708,7 +1718,7 @@ function home(){
  $('prompt').textContent=loading?'正在取信…':failed?'这封信暂时无法打开':card?(card[0]?card[0]+'，':'')+'你的圣诞来信到了':'把想念挂在圣诞树上，等 TA 亲手拆开'
  $('verb').textContent=receiving?'拆开来信':'写封圣诞信'
  ring.setAttribute('aria-label',receiving?'摇铃拆信':'摇铃写信')
- $('new').href=base+'#write'
+ $('new').href=base+'#new'
  updateGift()
  if(card){
   $('toLine').textContent=card[0]?'致 '+card[0]:''
@@ -1730,6 +1740,7 @@ async function route(){
  let auto=false
  try{
   if(hash==='#write')restore()
+   else if(hash==='#new')resetDraft()
   else if(/^#noel[123]\./.test(hash))card=validate(decode(hash.slice(7)))
   else if(hash)throw Error()
   else if(query.has('s')){
@@ -1751,7 +1762,7 @@ async function route(){
  }catch{if(sequence!==routeId)return;failed=true}
  loading=false;home()
  if(auto)launch()
- if(hash==='#write')openNote()
+ if(hash==='#write'||hash==='#new')openNote()
 }
 const room=$('room'),sceneImg=room.querySelector('.scene')
 const hitList=[...document.querySelectorAll('.hit')]
